@@ -8,10 +8,17 @@ import { Loader2 } from "lucide-react";
 import Dashboard from "@/pages/dashboard";
 import AuthPage from "@/pages/auth";
 import NotFound from "@/pages/not-found";
+import { useEffect } from "react";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
   const { user, isLoading } = useAuth();
   const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    if (!isLoading && !user) {
+      setLocation("/auth");
+    }
+  }, [user, isLoading, setLocation]);
 
   if (isLoading) {
     return (
@@ -22,7 +29,6 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
   }
 
   if (!user) {
-    setLocation("/auth");
     return null;
   }
 
